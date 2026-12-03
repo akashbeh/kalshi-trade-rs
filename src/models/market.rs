@@ -639,13 +639,16 @@ impl GetOrderbookParams {
 /// Taker side of a trade.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
-#[non_exhaustive]
 pub enum TakerSide {
     Yes,
-    No,
-    /// Unknown taker side returned by the API.
-    #[serde(other)]
-    Unknown,
+    No
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum TakerBookSide {
+    Bid,
+    Ask
 }
 
 /// A trade on the exchange.
@@ -662,7 +665,13 @@ pub struct Trade {
     pub yes_price_dollars: String,
     /// No price in fixed-point dollars.
     pub no_price_dollars: String,
-    pub taker_side: TakerSide,
+    /// Deprecated: use `taker_outcome_side` or `taker_book_side` instead.
+    #[serde(default)]
+    pub taker_side: Option<TakerSide>,
+    /// Outcome bought: yes/no
+    pub taker_outcome_side: TakerSide,
+    /// Book side: bid/ask
+    pub taker_book_side: TakerBookSide,
     pub created_time: String,
 }
 
@@ -1113,13 +1122,6 @@ mod tests {
     }
 
     #[test]
-    fn test_taker_side_deserialize_unknown() {
-        let json = r#""both""#;
-        let side: TakerSide = serde_json::from_str(json).unwrap();
-        assert_eq!(side, TakerSide::Unknown);
-    }
-
-    #[test]
     fn test_strike_type_deserialize_unknown() {
         let json = r#""exotic""#;
         let strike: StrikeType = serde_json::from_str(json).unwrap();
@@ -1269,15 +1271,18 @@ mod tests {
             "trade_id": "abc123",
             "ticker": "KXBTC-25JAN10-B50000",
             "count_fp": "10.5",
-            "yes_price_dollars": "0.50",
-            "no_price_dollars": "0.50",
-            "taker_side": "yes",
-            "created_time": "2025-01-10T12:00:00Z"
+            "yes_price_dollars": "0.5600",
+            "no_price_dollars": "0.5600",
+            "taker_outcome_side": "yes",
+            "taker_book_side": "bid",
+            "created_time": "2023-11-07T05:31:56Z",
+            "is_block_trade": true,
+            "taker_side": "yes"
         }"#;
         let trade: Trade = serde_json::from_str(json).unwrap();
         assert_eq!(trade.trade_id, "abc123");
         assert_eq!(trade.count_fp, "10.5");
-        assert_eq!(trade.taker_side, TakerSide::Yes);
+        assert_eq!(trade.taker_side, Some(TakerSide::Yes));
     }
 
     #[test]
