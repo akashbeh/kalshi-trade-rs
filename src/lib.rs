@@ -85,7 +85,7 @@ pub use models::{
     SeriesListResponse, SeriesResponse, Settlement, SettlementStatus, SettlementsResponse, Side,
     SportFilter, StandardHoursPeriod, StrikeType, StructuredTarget, StructuredTargetResponse,
     StructuredTargetsResponse, SubaccountNettingConfig, SubaccountNettingResponse,
-    TagsByCategoriesResponse, TakerSide, TimeInForce, Trade, TradesResponse, TradingSession,
+    TagsByCategoriesResponse, TakerBookSide, TakerSide, TimeInForce, Trade, TradesResponse, TradingSession,
     UpdateOrderGroupLimitRequest, UpdateSubaccountNettingRequest, UserDataTimestampResponse,
 };
 

@@ -70,7 +70,7 @@ pub use market::{
     GetTradesParams, Market, MarketCandlesticks, MarketFilterStatus, MarketResponse, MarketResult,
     MarketStatus, MarketType, MarketsResponse, MveFilter, MveSelectedLeg, OhlcData, Orderbook,
     OrderbookCountFp, OrderbookResponse, PriceLevelDollars, PriceLevelDollarsCountFp,
-    PriceOhlcData, PriceRange, StrikeType, TakerSide, TakerBookSide, Trade, TradesResponse,
+    PriceOhlcData, PriceRange, StrikeType, TakerBookSide, TakerSide, Trade, TradesResponse,
 };
 pub use milestone::{GetMilestonesParams, MilestoneInfo, MilestoneResponse, MilestonesResponse};
 pub use multivariate::{
