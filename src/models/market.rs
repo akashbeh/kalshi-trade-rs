@@ -639,16 +639,22 @@ impl GetOrderbookParams {
 /// Taker side of a trade.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
+#[non_exhaustive]
 pub enum TakerSide {
     Yes,
-    No
+    No,
+    #[serde(other)]
+    Unknown
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
+#[non_exhaustive]
 pub enum TakerBookSide {
     Bid,
-    Ask
+    Ask,
+    #[serde(other)]
+    Unknown
 }
 
 /// A trade on the exchange.
@@ -1119,6 +1125,13 @@ mod tests {
         let json = r#""scalar""#;
         let result: MarketResult = serde_json::from_str(json).unwrap();
         assert_eq!(result, MarketResult::Scalar);
+    }
+
+    #[test]
+    fn test_taker_side_deserialize_unknown() {
+        let json = r#""both""#;
+        let side: Option<TakerSide> = serde_json::from_str(json).unwrap();
+        assert_eq!(side, None);
     }
 
     #[test]
